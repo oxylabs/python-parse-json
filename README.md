@@ -18,6 +18,11 @@
 - [Writing Python object to a JSON file](#writing-python-object-to-a-json-file)
 - [Converting custom Python objects to JSON objects](#converting-custom-python-objects-to-json-objects)
 - [Creating Python class objects from JSON objects](#creating-python-class-objects-from-json-objects)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 
 JSON is a common standard used by websites and APIs and even natively supported by modern databases such as PostgreSQL. In this article, we’ll present a tutorial on how to handle JSON data with Python
@@ -103,7 +108,7 @@ print(bool_type)
 # OUTPUT:  True
 ```
 
-The following table shows JSON objects and the Python data types after conversion. For more details, see [Python docs](https://docs.python.org/3/library/json.html%23json-to-py-table).
+The following table shows JSON objects and the Python data types after conversion. For more details, see [Python docs](https://docs.python.org/3/library/json.html#json-to-py-table).
 
 ## Converting JSON file to Python object
 
@@ -329,3 +334,58 @@ print(type(country_object))
 
 
 If you wish to find out more about Reading & Parsing JSON Data With Python, see our [blog post](https://oxylabs.io/blog/python-parse-json?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877).
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| String to object | `json.loads` turning a JSON string into Python dicts and lists |
+| File to object | `json.load` reading a document straight from a file handle |
+| Object to string | `json.dumps`, with indentation and key sorting for readable output |
+| Object to file | `json.dump` writing a structure back out to disk |
+| Custom types | A class encoded to JSON with a custom encoder rather than by hand |
+| JSON to classes | A decoder hook rebuilding class instances from parsed JSON |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### What is the difference between `json.load` and `json.loads`?
+
+`json.loads` takes a string, `json.load` takes a file-like object. The same pairing applies to `json.dumps` and `json.dump` in the other direction — the `s` is for string.
+
+### How do I keep the key order when writing JSON?
+
+`json.dumps` preserves insertion order by default, since Python dictionaries are ordered. Pass `sort_keys=True` if you would rather have a stable alphabetical order, which makes diffs between generated files far easier to read.
+
+### Why do I get `TypeError: Object of type X is not JSON serializable`?
+
+Because the encoder only knows the built-in types. Give it a `default` function or subclass `JSONEncoder` to say how your object should be represented — both approaches are shown above.
+
+### How do I parse JSON returned by an API or a scraper?
+
+Exactly as in these examples: take the response body and pass it to `json.loads`. Many Oxylabs [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877) targets return parsed JSON already, so there is no HTML to handle at all — the response is the structured record.
+
+### What should I do with invalid JSON?
+
+Catch `json.JSONDecodeError` and look at its `pos` and `lineno`, which point at the offending character. Trailing commas, single quotes and unescaped newlines are the usual causes — all legal in Python literals and all invalid in JSON.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877)
+- [Reading and parsing JSON data with Python](https://oxylabs.io/blog/python-parse-json?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877) — the full write-up
+- [The `json` module](https://docs.python.org/3/library/json.html) — the Python standard library reference
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=python-parse-json&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
